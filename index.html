@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <title>NEXT XI — 나만의 축구 선수 육성</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap');
+    :root{--bg:#101512;--panel:#171e1a;--panel2:#1d2621;--line:#2b3630;--muted:#87948b;--text:#f2f6f1;--lime:#c8f169;--green:#76d49a;--orange:#ffb86b;--red:#ff7777}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans","Noto Sans KR",sans-serif;font-size:14px;min-height:100vh}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1440px;margin:auto;min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
+    aside{border-right:1px solid var(--line);padding:30px 18px;display:flex;flex-direction:column;min-height:100vh;background:#131915}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 12px 34px;font-weight:900;font-size:18px;letter-spacing:1px}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#182014;display:grid;place-items:center;font-weight:900;font-style:italic}
+    .brand span:last-child{color:var(--lime)}
+    .nav-label{padding:0 13px;color:#68756c;font-size:10px;font-weight:800;letter-spacing:1.6px;margin:6px 0 11px}
+    nav{display:grid;gap:5px}
+    .nav-item{border:0;background:transparent;color:#9aa69d;text-align:left;padding:12px 13px;border-radius:9px;display:flex;align-items:center;gap:12px;font-weight:600;transition:.2s}
+    .nav-item:hover,.nav-item.active{color:var(--text);background:var(--panel2)}
+    .nav-item.active{box-shadow:inset 3px 0 var(--lime)}
+    .nav-icon{font-size:17px;width:19px;text-align:center}
+    .side-spacer{flex:1}
+    .academy{margin:18px 4px 15px;padding:16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#202a23,#171e1a)}
+    .academy-label{font-size:10px;color:var(--lime);font-weight:800;letter-spacing:1px}
+    .academy p{font-size:12px;color:#a8b4aa;line-height:1.6;margin:9px 0 13px}
+    .academy button{width:100%;border:1px solid #495545;background:#29342a;color:var(--text);padding:9px;border-radius:7px;font-size:11px;font-weight:700}
+    .profile-mini{border-top:1px solid var(--line);padding:19px 7px 0;display:flex;gap:11px;align-items:center}
+    .avatar-mini{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#334637;color:var(--lime);font-weight:900;font-size:12px}
+    .profile-mini strong{display:block;font-size:12px}.profile-mini small{color:var(--muted);font-size:10px}
+    main{padding:29px 42px 45px;min-width:0}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+    .eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
+    h1{font-size:26px;margin:5px 0 0;letter-spacing:-.7px}
+    .top-right{display:flex;align-items:center;gap:11px}
+    .season-pill,.cash-pill{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel);font-size:12px;color:#c4cec6}
+    .cash-pill b{color:var(--lime);margin-left:5px}
+    .icon-button{width:37px;height:37px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:#bdc7be}
+    .content{display:none}.content.active{display:block}
+    .hero{position:relative;overflow:hidden;border:1px solid #344238;border-radius:15px;background:linear-gradient(110deg,#202d24 0%,#1d2921 48%,#29382a 100%);padding:28px 30px 24px;min-height:247px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center}
+    .hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff0b;border-radius:50%;right:16%;top:-150px;box-shadow:0 0 0 34px #ffffff06,0 0 0 68px #ffffff04}
+    .hero-copy{position:relative;z-index:1}
+    .tag{font-size:10px;letter-spacing:1.3px;font-weight:800;color:var(--lime);background:#c8f16916;border:1px solid #c8f16935;border-radius:4px;padding:5px 8px;display:inline-block}
+    .hero h2{font-size:30px;letter-spacing:-.8px;margin:15px 0 6px}
+    .hero-sub{color:#a7b3a8;font-size:12px}
+    .hero-actions{display:flex;align-items:center;gap:10px;margin-top:24px}
+    .primary{border:0;border-radius:7px;padding:11px 16px;background:var(--lime);color:#172015;font-weight:800;font-size:12px;transition:transform .15s,filter .15s}
+    .primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+    .secondary{border:1px solid #465349;border-radius:7px;padding:10px 14px;background:#ffffff08;color:#e3eae2;font-weight:700;font-size:12px}
+    .hero-player{position:relative;z-index:1;justify-self:center;align-self:stretch;width:220px;display:grid;place-items:center}
+    .player-silhouette{position:absolute;bottom:-84px;width:185px;height:205px;border-radius:48% 48% 10px 10px;background:linear-gradient(145deg,#c8f169,#86b647);clip-path:polygon(35% 0,65% 0,72% 15%,100% 25%,89% 55%,80% 47%,82% 100%,18% 100%,20% 47%,11% 55%,0 25%,28% 15%);opacity:.9}
+    .player-head{position:absolute;top:31px;width:53px;height:62px;background:#d3a782;border-radius:45% 45% 38% 38%;z-index:1;box-shadow:inset 0 6px #302c25}
+    .jersey-number{z-index:2;font-size:45px;font-weight:900;color:#273522;margin-top:50px}
+    .overall-badge{position:absolute;top:23px;left:-4px;display:grid;gap:0;text-align:center;background:#172019;border:1px solid #526746;border-radius:9px;padding:7px 11px}
+    .overall-badge strong{font-size:24px;color:var(--lime);line-height:1}.overall-badge span{font-size:9px;color:#a8b39f;font-weight:800;letter-spacing:1px}
+    .grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:17px;margin-top:18px}
+    .panel{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:20px}
+    .panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .panel-heading h3{margin:0;font-size:14px}.panel-heading small{color:var(--muted);font-size:10px}
+    .stat-list{display:grid;grid-template-columns:1fr 1fr;gap:15px 21px}
+    .stat-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px;color:#c1cbc2}
+    .stat-top b{color:var(--text);font-size:12px}
+    .bar{height:5px;border-radius:8px;background:#2c3730;overflow:hidden}
+    .bar i{height:100%;display:block;border-radius:8px;background:linear-gradient(90deg,#8db64f,var(--lime));transition:width .5s}
+    .bars .stat-item:nth-child(4n+2) .bar i{background:linear-gradient(90deg,#51a875,#8fe1a8)}
+    .mini-stats{display:grid;gap:0}
+    .mini-stat{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #28322c}
+    .mini-stat:last-child{border:0;padding-bottom:0}
+    .mini-stat span{font-size:11px;color:#a5b0a7}.mini-stat b{font-size:12px}
+    .positive{color:var(--lime)}.negative{color:var(--red)}
+    .lower-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:17px;margin-top:17px}
+    .xp-row{display:flex;justify-content:space-between;align-items:end;margin:4px 0 9px}
+    .xp-row strong{font-size:13px}.xp-row span{color:var(--muted);font-size:10px}
+    .xp-bar{height:7px;border-radius:10px;background:#303a33;overflow:hidden}.xp-bar i{display:block;height:100%;background:var(--lime);border-radius:10px;transition:width .4s}
+    .xp-note{font-size:10px;color:var(--muted);margin:10px 0 0}
+    .schedule{display:grid;gap:12px}
+    .schedule-item{display:flex;gap:12px;align-items:center}
+    .schedule-icon{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#29352b;color:var(--lime)}
+    .schedule-item div:nth-child(2){flex:1}.schedule-item strong{display:block;font-size:11px}.schedule-item small{font-size:10px;color:var(--muted)}
+    .schedule-item time{font-size:10px;color:#8f9b91}
+    .section-title{display:flex;justify-content:space-between;align-items:end;margin:30px 0 17px}
+    .section-title h2{font-size:20px;margin:0}.section-title p{font-size:11px;color:var(--muted);margin:6px 0 0}
+    .week-label{font-size:11px;color:var(--lime);background:#c8f16914;border-radius:5px;padding:7px 10px}
+    .training-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .training-card{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:17px;transition:.2s}
+    .training-card:hover{border-color:#718d53;transform:translateY(-2px)}
+    .train-icon{height:38px;width:38px;border-radius:9px;display:grid;place-items:center;background:#29352b;font-size:18px;margin-bottom:14px}
+    .training-card h3{font-size:13px;margin:0 0 5px}.training-card p{color:var(--muted);font-size:10px;line-height:1.55;min-height:32px;margin:0 0 14px}
+    .train-footer{display:flex;justify-content:space-between;align-items:center}
+    .energy-cost{font-size:10px;color:#a5b0a7}.energy-cost b{color:var(--orange)}
+    .small-btn{border:1px solid #48564a;background:#263128;color:var(--lime);border-radius:6px;padding:7px 10px;font-size:10px;font-weight:800}
+    .small-btn:disabled{opacity:.42;cursor:not-allowed}
+    .match-card{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:26px;background:linear-gradient(120deg,#202a23,#19201b)}
+    .team{text-align:center}.team-badge{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 10px;border-radius:16px;background:#344137;font-size:26px}
+    .team b{font-size:12px}.team small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    .versus{text-align:center;color:#718075;font-weight:800;font-size:12px}.versus strong{display:block;color:var(--text);font-size:24px;margin:7px}
+    .match-info{text-align:center;margin:17px 0 0;color:var(--muted);font-size:11px}
+    .match-info b{color:#e6ece5}
+    .match-controls{display:flex;justify-content:center;gap:10px;margin-top:20px}
+    .result-box{display:none;border:1px solid var(--line);background:#131915;padding:17px;border-radius:10px;margin-top:16px;text-align:center}
+    .result-box.show{display:block}.result-box h3{margin:0 0 5px;font-size:18px}.result-box p{color:#a9b5aa;font-size:11px;line-height:1.6;margin:0}
+    .player-card{display:grid;grid-template-columns:220px 1fr;gap:20px}
+    .identity{background:linear-gradient(145deg,#29382a,#1a231c);border:1px solid #38473a;border-radius:11px;padding:20px;text-align:center}
+    .portrait{height:155px;position:relative;overflow:hidden;margin-bottom:14px;background:#ffffff05;border-radius:8px}
+    .portrait .player-head{top:22px;left:calc(50% - 25px)}.portrait .player-silhouette{left:calc(50% - 92px);bottom:-91px}
+    .identity h2{margin:6px 0 3px;font-size:19px}.identity p{font-size:11px;color:#a9b4a9;margin:0}
+    .identity .primary{margin-top:16px;width:100%}
+    .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .detail{padding:15px;border:1px solid var(--line);background:var(--panel);border-radius:9px}
+    .detail span{font-size:10px;color:var(--muted);display:block;margin-bottom:6px}.detail b{font-size:14px}
+    .history-list{display:grid;gap:0}
+    .history-row{display:grid;grid-template-columns:76px 1fr 80px;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #28322c}
+    .history-row:last-child{border:0}.history-week{font-size:10px;color:var(--muted)}.history-row strong{font-size:11px}.history-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.history-rating{text-align:right;font-weight:800;color:var(--lime);font-size:12px}
+    .empty-history{font-size:11px;color:var(--muted);padding:16px 0}
+    .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#e8f4dc;color:#172015;border-radius:8px;padding:11px 17px;font-weight:700;font-size:12px;box-shadow:0 12px 35px #0006;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+    .toast.visible{opacity:1;transform:translate(-50%,0)}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:#000a;z-index:5;place-items:center;padding:20px}.modal-backdrop.open{display:grid}
+    .modal{width:min(410px,100%);border:1px solid #39443b;background:#171e1a;border-radius:13px;padding:24px}
+    .modal h2{font-size:18px;margin:0 0 7px}.modal p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+    .field{display:grid;gap:7px;margin:13px 0}.field label{font-size:10px;color:#a7b1a8}.field input,.field select{width:100%;border:1px solid var(--line);background:#111713;color:var(--text);padding:11px;border-radius:7px;outline:none}
+    .field input:focus,.field select:focus{border-color:#91ad69}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+    .modal .roster-note{font-size:10px;margin:11px 0 0;color:#829087}
+    @media(max-width:980px){main{padding:25px 24px}.app{grid-template-columns:205px minmax(0,1fr)}.hero{grid-template-columns:1fr .65fr}.grid-main,.lower-grid{grid-template-columns:1fr}.training-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.app{display:block;padding-bottom:70px}aside{min-height:0;height:62px;padding:0 12px;position:fixed;z-index:4;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-right:0;background:#131915;flex-direction:row;align-items:center}.brand,.nav-label,.side-spacer,.academy,.profile-mini{display:none}nav{width:100%;display:flex;justify-content:space-around;gap:0}.nav-item{padding:7px 10px;display:grid;justify-items:center;gap:2px;font-size:9px}.nav-item.active{box-shadow:inset 0 -2px var(--lime)}.nav-icon{font-size:17px}main{padding:22px 15px 28px}.topbar{margin-bottom:20px}.topbar h1{font-size:21px}.season-pill{display:none}.hero{padding:22px 18px;min-height:205px;grid-template-columns:1fr .55fr}.hero h2{font-size:23px}.hero-sub{max-width:210px;line-height:1.5}.hero-player{width:125px}.player-silhouette{width:140px;height:175px;bottom:-82px}.player-head{top:35px;width:43px;height:49px}.jersey-number{font-size:36px;margin-top:55px}.overall-badge{left:-9px;top:17px}.grid-main,.lower-grid{gap:12px;margin-top:12px}.panel{padding:16px}.section-title{margin:25px 0 13px}.training-grid{grid-template-columns:1fr 1fr;gap:9px}.training-card{padding:13px}.training-card p{min-height:48px}.match-card{gap:6px;padding:20px 10px}.team-badge{width:49px;height:49px;font-size:22px}.player-card{grid-template-columns:1fr}.identity{max-width:none}.portrait{height:120px}.history-row{grid-template-columns:58px 1fr 55px}.top-right{gap:6px}.cash-pill{font-size:10px;padding:8px}.icon-button{width:34px;height:34px}}
+    @media(max-width:380px){.stat-list{grid-template-columns:1fr}.hero-player{width:100px}.training-grid{grid-template-columns:1fr}.training-card p{min-height:0}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand"><div class="brand-mark">N</div><div>NEXT <span>XI</span></div></div>
+      <div class="nav-label">PLAYER CAREER</div>
+      <nav aria-label="메인 메뉴">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>커리어 홈</button>
+        <button class="nav-item" data-page="training"><span class="nav-icon">◈</span>훈련 센터</button>
+        <button class="nav-item" data-page="match"><span class="nav-icon">⚽</span>경기 일정</button>
+        <button class="nav-item" data-page="player"><span class="nav-icon">♙</span>선수 정보</button>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="academy">
+        <div class="academy-label">WEEKLY CHALLENGE</div>
+        <p>이번 주 훈련을 3회 완료하고 성장 포인트를 획득하세요.</p>
+        <button id="challengeButton">도전 확인하기</button>
+      </div>
+      <div class="profile-mini"><div class="avatar-mini" id="sideInitials">SO</div><div><strong id="sideName">Son Heung-min</strong><small id="sideRole">ST · 유망주</small></div></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><div class="eyebrow">MY PLAYER CAREER</div><h1 id="pageTitle">커리어 홈</h1></div>
+        <div class="top-right"><div class="season-pill" id="seasonText">2024–25 시즌 · 1주차</div><div class="cash-pill">보유 자금 <b id="moneyText">₩ 1,200,000</b></div><button class="icon-button" id="settingsButton" aria-label="설정">⚙</button></div>
+      </header>
+
+      <section class="content active" id="homePage">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="tag">RISING STAR · <span id="heroPosition">ST</span></span>
+            <h2 id="heroName">Son Heung-min</h2>
+            <div class="hero-sub"><span id="heroClub">Tottenham Hotspur</span> · 만 <span id="heroAge">32</span>세 · <span id="heroStyle">골 사냥꾼</span></div>
+            <div class="hero-actions"><button class="primary" data-goto="training">오늘의 훈련 시작하기 ↗</button><button class="secondary" data-goto="player">선수 프로필</button></div>
+          </div>
+          <div class="hero-player"><div class="player-head"></div><div class="player-silhouette"></div><div class="jersey-number" id="jerseyNumber">09</div><div class="overall-badge"><strong id="overallValue">68</strong><span>OVERALL</span></div></div>
+        </div>
+        <div class="grid-main">
+          <div class="panel">
+            <div class="panel-heading"><h3>선수 능력치</h3><small id="statSummary">전체 능력치 · Lv. 1</small></div>
+            <div class="stat-list bars" id="homeStats"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><h3>컨디션 리포트</h3><small>이번 주</small></div>
+            <div class="mini-stats" id="conditionStats"></div>
+          </div>
+        </div>
+        <div class="lower-grid">
+          <div class="panel">
+            <div class="panel-heading"><h3>성장 현황</h3><small id="levelLabel">LEVEL 1</small></div>
+            <div class="xp-row"><strong id="xpCaption">다음 레벨까지</strong><span id="xpNumbers">0 / 100 XP</span></div>
+            <div class="xp-bar"><i id="xpBar" style="width:0%"></i></div>
+            <p class="xp-note">훈련과 경기를 통해 경험치를 얻고 더 높은 레벨에 도전하세요.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><h3>이번 주 일정</h3><small id="scheduleCount">3회 훈련 가능</small></div>
+            <div class="schedule" id="scheduleList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="trainingPage">
+        <div class="section-title"><div><h2>훈련 센터</h2><p>꾸준한 훈련이 최고의 선수를 만듭니다.</p></div><span class="week-label" id="trainingWeek">1주차 · 훈련 3회 남음</span></div>
+        <div class="training-grid" id="trainingGrid"></div>
+        <div class="panel" style="margin-top:16px"><div class="panel-heading"><h3>훈련 가이드</h3><small>선수 컨디션 관리</small></div><div class="mini-stats"><div class="mini-stat"><span>훈련은 주당 3회까지 할 수 있습니다.</span><b>3 SESSIONS</b></div><div class="mini-stat"><span>에너지가 낮으면 훈련 효과가 감소합니다. 경기를 마치면 회복됩니다.</span><b class="positive">REST WELL</b></div><div class="mini-stat"><span>회복 훈련은 에너지를 회복하고 컨디션을 끌어올립니다.</span><b>RECOVERY</b></div></div></div>
+      </section>
+
+      <section class="content" id="matchPage">
+        <div class="section-title"><div><h2>경기 일정</h2><p>매주 한 번, 그라운드에서 당신의 가치를 증명하세요.</p></div><span class="week-label" id="matchWeek">2024–25 시즌 · 1주차</span></div>
+        <div class="panel">
+          <div class="match-card">
+            <div class="team"><div class="team-badge">🏟️</div><b id="homeClubMatch">Tottenham Hotspur</b><small>홈</small></div>
+            <div class="versus"><span>NEXT MATCH</span><strong>VS</strong><span id="matchDate">1주차</span></div>
+            <div class="team"><div class="team-badge" id="opponentBadge">LI</div><b id="opponentName">Liverpool</b><small>원정 · <span id="opponentRating">전력 88</span></small></div>
+          </div>
+          <div class="match-info">예상 출전 포지션 <b id="matchPosition">ST</b>　·　선수 컨디션 <b id="matchCondition">좋음</b><br><span style="display:inline-block;margin-top:8px">실제 구단·선수 기반 · 경기 일정과 결과는 시뮬레이션</span></div>
+          <div class="match-controls"><button class="primary" id="playMatch">경기 출전하기 ⚽</button></div>
+          <div class="result-box" id="matchResult" aria-live="polite"></div>
+        </div>
+        <div class="lower-grid">
+          <div class="panel"><div class="panel-heading"><h3>최근 경기 기록</h3><small>최근 5경기</small></div><div class="history-list" id="historyList"></div></div>
+          <div class="panel"><div class="panel-heading"><h3>시즌 기록</h3><small>2026 SEASON</small></div><div class="mini-stats" id="seasonStats"></div></div>
+        </div>
+      </section>
+
+      <section class="content" id="playerPage">
+        <div class="section-title"><div><h2>선수 정보</h2><p>유럽 주요 리그의 실제 선수로 커리어를 만들어 보세요.</p></div><span class="week-label" id="profileLevel">LEVEL 1</span></div>
+        <div class="player-card">
+          <div class="identity"><div class="portrait"><div class="player-head"></div><div class="player-silhouette"></div></div><span class="tag">OVERALL <span id="profileOverall">68</span></span><h2 id="profileName">Son Heung-min</h2><p id="profileRole">ST · Tottenham Hotspur</p><button class="primary" id="editProfile">선수 선택</button></div>
+          <div class="details-grid" id="detailsGrid"></div>
+        </div>
+        <div class="panel" style="margin-top:16px"><div class="panel-heading"><h3>능력치 상세</h3><small>현재 능력</small></div><div class="stat-list bars" id="profileStats"></div></div>
+        <div class="panel" style="margin-top:16px"><div class="panel-heading"><h3>커리어 기록</h3><small>경기 결과 및 훈련</small></div><div class="history-list" id="careerHistory"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="profileForm">
+      <h2 id="modalTitle">선수 프로필</h2><p>당신의 커리어를 시작할 선수를 설정하세요.</p>
+      <div class="field"><label for="leagueInput">리그</label><select id="leagueInput"></select></div>
+      <div class="field"><label for="clubInput">구단</label><select id="clubInput"></select></div>
+      <div class="field"><label for="playerInput">선수</label><select id="playerInput"></select></div>
+      <p class="roster-note">선수 능력치는 게임 시작 기준치이며, 훈련으로 성장합니다. 로스터 기준: 2024–25 시즌 주요 선수.</p>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">취소</button><button type="submit" class="primary">선수 선택</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "next-xi-career-v1";
+      const makePlayer = (id,name,position,age,pace,shooting,passing,dribbling,defending,physical,style) =>
+        ({id,name,position,age,style,stats:{pace,shooting,passing,dribbling,defending,physical}});
+      const roster = [
+        {league:"프리미어리그",clubs:[
+          {name:"Tottenham Hotspur",rating:84,players:[makePlayer("tottenham-son","Son Heung-min","ST",32,87,87,79,86,42,69,"골 사냥꾼"),makePlayer("tottenham-maddison","James Maddison","CM",27,72,81,87,86,46,63,"플레이메이커"),makePlayer("tottenham-kulusevski","Dejan Kulusevski","RW",24,78,80,81,84,54,78,"측면 돌파가")]},
+          {name:"Liverpool",rating:88,players:[makePlayer("liverpool-salah","Mohamed Salah","RW",32,87,89,79,88,48,72,"골 사냥꾼"),makePlayer("liverpool-vandijk","Virgil van Dijk","CB",33,72,60,74,68,91,88,"철벽 수비수"),makePlayer("liverpool-macallister","Alexis Mac Allister","CM",25,70,75,84,80,68,68,"플레이메이커")]},
+          {name:"Manchester City",rating:90,players:[makePlayer("city-haaland","Erling Haaland","ST",24,88,93,65,78,42,89,"골 사냥꾼"),makePlayer("city-foden","Phil Foden","LW",24,83,84,82,89,52,66,"측면 돌파가"),makePlayer("city-rodri","Rodri","CM",28,65,72,90,77,86,86,"경기 조율자")]},
+          {name:"Chelsea",rating:84,players:[makePlayer("chelsea-palmer","Cole Palmer","RW",22,76,85,83,86,48,68,"플레이메이커"),makePlayer("chelsea-caicedo","Moisés Caicedo","CM",23,77,61,79,76,84,80,"박스 투 박스"),makePlayer("chelsea-jackson","Nicolas Jackson","ST",23,86,79,65,81,38,77,"골 사냥꾼")]}
+        ]},
+        {league:"라리가",clubs:[
+          {name:"Real Madrid",rating:91,players:[makePlayer("real-mbappe","Kylian Mbappé","ST",25,96,92,79,92,38,79,"골 사냥꾼"),makePlayer("real-vinicius","Vinícius Júnior","LW",24,95,85,78,94,34,69,"측면 돌파가"),makePlayer("real-bellingham","Jude Bellingham","CM",21,82,86,83,88,74,83,"박스 투 박스")]},
+          {name:"Barcelona",rating:88,players:[makePlayer("barca-yamal","Lamine Yamal","RW",17,86,79,82,91,38,58,"측면 돌파가"),makePlayer("barca-pedri","Pedri","CM",22,75,74,89,88,62,62,"플레이메이커"),makePlayer("barca-lewandowski","Robert Lewandowski","ST",36,70,91,75,81,42,78,"골 사냥꾼")]},
+          {name:"Atlético de Madrid",rating:86,players:[makePlayer("atleti-alvarez","Julián Álvarez","ST",24,82,84,78,82,52,72,"전방 압박형"),makePlayer("atleti-griezmann","Antoine Griezmann","ST",33,76,85,86,84,58,68,"플레이메이커"),makePlayer("atleti-koke","Koke","CM",32,62,66,85,75,76,72,"경기 조율자")]},
+          {name:"Athletic Club",rating:82,players:[makePlayer("athletic-nico","Nico Williams","LW",22,93,78,74,88,42,70,"측면 돌파가"),makePlayer("athletic-sancet","Oihan Sancet","CM",24,75,79,78,82,55,72,"공격형 미드필더"),makePlayer("athletic-inaki","Iñaki Williams","ST",30,90,81,69,82,39,78,"골 사냥꾼")]}
+        ]},
+        {league:"분데스리가",clubs:[
+          {name:"Bayern München",rating:90,players:[makePlayer("bayern-kane","Harry Kane","ST",31,70,93,85,82,48,81,"골 사냥꾼"),makePlayer("bayern-musiala","Jamal Musiala","CM",21,84,82,82,93,44,65,"드리블 마스터"),makePlayer("bayern-kimmich","Joshua Kimmich","CM",29,68,73,91,80,78,72,"경기 조율자")]},
+          {name:"Borussia Dortmund",rating:84,players:[makePlayer("dortmund-guirassy","Serhou Guirassy","ST",28,78,87,68,77,43,82,"골 사냥꾼"),makePlayer("dortmund-brandt","Julian Brandt","CM",28,76,79,85,84,49,65,"플레이메이커"),makePlayer("dortmund-adeyemi","Karim Adeyemi","LW",22,94,78,67,86,35,68,"측면 돌파가")]},
+          {name:"Bayer 04 Leverkusen",rating:88,players:[makePlayer("leverkusen-wirtz","Florian Wirtz","CM",21,79,84,88,91,48,66,"플레이메이커"),makePlayer("leverkusen-garcia","Aleix García","CM",27,68,70,86,76,72,70,"경기 조율자"),makePlayer("leverkusen-xhaka","Granit Xhaka","CM",32,56,71,88,73,77,78,"경기 조율자")]},
+          {name:"RB Leipzig",rating:85,players:[makePlayer("leipzig-openda","Loïs Openda","ST",24,92,86,70,83,36,74,"골 사냥꾼"),makePlayer("leipzig-sesko","Benjamin Šeško","ST",21,85,85,68,79,37,83,"골 사냥꾼"),makePlayer("leipzig-simons","Xavi Simons","CM",21,84,81,83,90,47,63,"플레이메이커")]}
+        ]},
+        {league:"세리에 A",clubs:[
+          {name:"Inter",rating:88,players:[makePlayer("inter-lautaro","Lautaro Martínez","ST",27,81,88,76,84,48,80,"골 사냥꾼"),makePlayer("inter-barella","Nicolò Barella","CM",27,83,77,86,84,73,77,"박스 투 박스"),makePlayer("inter-bastoni","Alessandro Bastoni","CB",25,72,55,80,70,86,79,"철벽 수비수")]},
+          {name:"Juventus",rating:85,players:[makePlayer("juve-yildiz","Kenan Yıldız","LW",19,82,79,76,86,40,67,"측면 돌파가"),makePlayer("juve-vlahovic","Dušan Vlahović","ST",24,76,88,62,73,38,84,"골 사냥꾼"),makePlayer("juve-locatelli","Manuel Locatelli","CM",26,65,67,84,74,78,73,"경기 조율자")]},
+          {name:"AC Milan",rating:85,players:[makePlayer("milan-leao","Rafael Leão","LW",25,93,84,76,91,35,78,"측면 돌파가"),makePlayer("milan-pulisic","Christian Pulisic","RW",26,84,81,78,86,42,63,"측면 돌파가"),makePlayer("milan-reijnders","Tijjani Reijnders","CM",26,78,76,84,83,68,70,"박스 투 박스")]},
+          {name:"Napoli",rating:84,players:[makePlayer("napoli-lukaku","Romelu Lukaku","ST",31,76,85,70,75,38,88,"타깃 스트라이커"),makePlayer("napoli-mctominay","Scott McTominay","CM",27,76,81,72,74,72,85,"박스 투 박스"),makePlayer("napoli-kvaratskhelia","Khvicha Kvaratskhelia","LW",23,86,82,77,91,38,70,"드리블 마스터")]}
+        ]},
+        {league:"리그 1",clubs:[
+          {name:"Paris Saint-Germain",rating:89,players:[makePlayer("psg-dembele","Ousmane Dembélé","RW",27,91,79,82,93,38,65,"드리블 마스터"),makePlayer("psg-vitinha","Vitinha","CM",24,77,74,89,86,66,65,"플레이메이커"),makePlayer("psg-joao-neves","João Neves","CM",19,76,71,84,81,78,75,"박스 투 박스")]},
+          {name:"Olympique de Marseille",rating:82,players:[makePlayer("marseille-greenwood","Mason Greenwood","RW",22,83,84,75,86,35,65,"측면 돌파가"),makePlayer("marseille-rabiot","Adrien Rabiot","CM",29,76,73,82,79,74,79,"박스 투 박스"),makePlayer("marseille-hojbjerg","Pierre-Emile Højbjerg","CM",29,63,65,81,72,80,78,"경기 조율자")]},
+          {name:"AS Monaco",rating:82,players:[makePlayer("monaco-akliouche","Maghnes Akliouche","RW",22,80,76,80,85,42,63,"측면 돌파가"),makePlayer("monaco-benseghir","Eliesse Ben Seghir","LW",19,83,77,76,85,37,60,"드리블 마스터"),makePlayer("monaco-zakaria","Denis Zakaria","CM",27,76,66,75,72,81,86,"수비형 미드필더")]},
+          {name:"LOSC Lille",rating:81,players:[makePlayer("lille-david","Jonathan David","ST",24,82,85,70,81,42,70,"골 사냥꾼"),makePlayer("lille-zhegrova","Edon Zhegrova","RW",25,85,78,75,88,36,62,"드리블 마스터"),makePlayer("lille-haraldsson","Hákon Arnar Haraldsson","CM",21,77,73,78,82,46,62,"공격형 미드필더")]}
+        ]}
+      ];
+      const allPlayers = roster.flatMap(league=>league.clubs.flatMap(club=>club.players.map(player=>({...player,league:league.league,club:club.name,clubRating:club.rating}))));
+      const defaultPlayer = allPlayers[0];
+      const freshState = (player=defaultPlayer) => ({
+        realPlayerId:player.id, league:player.league, name:player.name, position:player.position, age:player.age, baseAge:player.age,
+        club:player.club, style:player.style, week:1, matchPlayedWeek:0, level:1, xp:0, money:1200000, energy:88, morale:76, form:72,
+        trainingLeft:3, stats:{...player.stats}, played:0, wins:0, goals:0, assists:0, cleanSheets:0, history:[], log:[]
+      });
+      const statLabels = {pace:"스피드",shooting:"슈팅",passing:"패스",dribbling:"드리블",defending:"수비",physical:"피지컬"};
+      const training = [
+        {id:"pace",icon:"⚡",title:"스피드 훈련",desc:"순간 가속과 민첩성을 높여 수비 뒷공간을 공략합니다.",stat:"pace",energy:19},
+        {id:"shooting",icon:"◎",title:"슈팅 훈련",desc:"정확한 마무리와 강력한 슈팅으로 득점력을 키웁니다.",stat:"shooting",energy:21},
+        {id:"passing",icon:"➤",title:"패스 훈련",desc:"정교한 패스와 경기 시야로 팀 플레이를 완성합니다.",stat:"passing",energy:17},
+        {id:"dribbling",icon:"〰",title:"드리블 훈련",desc:"볼 컨트롤과 개인기로 상대 수비를 돌파합니다.",stat:"dribbling",energy:20},
+        {id:"physical",icon:"✦",title:"피지컬 훈련",desc:"몸싸움과 체력을 단련해 경기 내내 존재감을 발휘합니다.",stat:"physical",energy:23},
+        {id:"recovery",icon:"♡",title:"회복 훈련",desc:"몸과 마음을 재정비해 컨디션과 에너지를 회복합니다.",stat:null,energy:0}
+      ];
+      let state;
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        state = saved && saved.stats && Array.isArray(saved.history) ? {...freshState(), ...saved, realPlayerId:saved.realPlayerId||null, stats:{...freshState().stats,...saved.stats}} : freshState();
+        const selected=allPlayers.find(player=>player.id===state.realPlayerId);
+        const player=selected||defaultPlayer;
+        const stats=state.realPlayerId?{...player.stats,...state.stats}:Object.fromEntries(
+          Object.keys(player.stats).map(key=>[key,Math.max(1,Math.min(99,player.stats[key]+(state.stats[key]-({pace:72,shooting:70,passing:61,dribbling:68,defending:38,physical:64}[key]))))])
+        );
+        state={...state,realPlayerId:player.id,league:player.league,club:player.club,name:player.name,position:player.position,baseAge:player.age,age:player.age+Math.floor(((state.week||1)-1)/52),style:player.style,stats};
+      } catch (error) {
+        console.error("저장된 커리어 데이터를 불러오지 못했습니다.", error);
+        state = freshState();
+      }
+      const $ = id => document.getElementById(id);
+      const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
+      const overall = () => Math.round(Object.values(state.stats).reduce((a,b)=>a+b,0)/Object.keys(state.stats).length);
+      const persist = () => { try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); } catch(error) { console.error("커리어 저장 실패",error); toast("저장 공간이 부족해 진행 상황을 저장하지 못했어요."); } };
+      const toast = message => { const el=$("toast"); el.textContent=message; el.classList.add("visible"); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove("visible"),2300); };
+      const positionName = {ST:"스트라이커",LW:"왼쪽 윙어",RW:"오른쪽 윙어",CM:"중앙 미드필더",CB:"센터백"};
+      const nextOpponent = () => {
+        const opponents=roster.find(league=>league.league===state.league).clubs.filter(club=>club.name!==state.club);
+        return opponents[(state.week-1)%opponents.length];
+      };
+      const formatMoney = n => "₩ "+Math.round(n).toLocaleString("ko-KR");
+      const addXp = amount => {
+        state.xp += amount;
+        let leveled = false;
+        while(state.xp >= 100 + (state.level-1)*25) {
+          state.xp -= 100 + (state.level-1)*25;
+          state.level++;
+          state.money += 150000;
+          leveled = true;
+        }
+        if(leveled) toast(`레벨 업! LEVEL ${state.level} 달성 · 보너스 ₩150,000`);
+      };
+      const renderStats = target => {
+        $(target).innerHTML = Object.entries(statLabels).map(([key,label])=>`<div class="stat-item"><div class="stat-top"><span>${label}</span><b>${state.stats[key]}</b></div><div class="bar"><i style="width:${state.stats[key]}%"></i></div></div>`).join("");
+      };
+      const render = () => {
+        const rating=overall(), xpGoal=100+(state.level-1)*25, opponent=nextOpponent();
+        const seasonStart=2024+Math.floor((state.week-1)/52), seasonLabel=`${seasonStart}–${seasonStart+1} 시즌`;
+        $("heroName").textContent=state.name; $("profileName").textContent=state.name; $("sideName").textContent=state.name;
+        $("heroPosition").textContent=state.position; $("heroClub").textContent=state.club; $("heroAge").textContent=state.age;
+        $("heroStyle").textContent=state.style; $("jerseyNumber").textContent=String(7+(state.name.length*3)%88).padStart(2,"0");
+        $("overallValue").textContent=rating; $("profileOverall").textContent=rating;
+        $("sideInitials").textContent=state.name.slice(0,2); $("sideRole").textContent=`${state.position} · ${state.level===1?"유망주":"Lv."+state.level}`;
+        $("moneyText").textContent=formatMoney(state.money); $("seasonText").textContent=`${seasonLabel} · ${state.week}주차`;
+        $("matchWeek").textContent=`${seasonLabel} · ${state.week}주차`; $("matchDate").textContent=`${state.week}주차`;
+        $("homeClubMatch").textContent=state.club; $("opponentName").textContent=opponent.name; $("opponentRating").textContent=`전력 ${opponent.rating}`;
+        $("opponentBadge").textContent=opponent.name.slice(0,2).toUpperCase();
+        $("matchPosition").textContent=state.position; $("matchCondition").textContent=state.energy>=65?"좋음":state.energy>=35?"보통":"낮음";
+        $("trainingWeek").textContent=`${state.week}주차 · 훈련 ${state.trainingLeft}회 남음`;
+        $("playMatch").disabled=state.matchPlayedWeek===state.week;
+        $("playMatch").textContent=state.matchPlayedWeek===state.week?"이번 주 경기 완료 ✓":"경기 출전하기 ⚽";
+        $("scheduleCount").textContent=`${state.trainingLeft}회 훈련 가능`;
+        $("statSummary").textContent=`전체 능력치 · Lv. ${state.level}`;
+        $("levelLabel").textContent=`LEVEL ${state.level}`; $("profileLevel").textContent=`LEVEL ${state.level}`;
+        $("xpCaption").textContent=`다음 레벨까지`; $("xpNumbers").textContent=`${state.xp} / ${xpGoal} XP`;
+        $("xpBar").style.width=`${Math.min(100,state.xp/xpGoal*100)}%`;
+        renderStats("homeStats"); renderStats("profileStats");
+        $("conditionStats").innerHTML=[
+          ["에너지",state.energy,"%",state.energy>=65?"positive":"negative"],
+          ["사기",state.morale,"%",state.morale>=60?"positive":"negative"],
+          ["최근 폼",state.form,"점",state.form>=60?"positive":"negative"],
+          ["주간 훈련",`${3-state.trainingLeft} / 3`,"회",""]
+        ].map(([label,value,unit,cls])=>`<div class="mini-stat"><span>${label}</span><b class="${cls}">${value}${unit}</b></div>`).join("");
+        const events=[];
+        if(state.trainingLeft>0) events.push(`<div class="schedule-item"><div class="schedule-icon">◈</div><div><strong>개인 훈련</strong><small>훈련 ${3-state.trainingLeft}회 완료 · ${state.trainingLeft}회 남음</small></div><time>이번 주</time></div>`);
+        events.push(`<div class="schedule-item"><div class="schedule-icon">⚽</div><div><strong>${opponent.name}전</strong><small>${state.league} · ${state.position}</small></div><time>${state.played? "다음 경기":"예정"}</time></div>`);
+        $("scheduleList").innerHTML=events.join("");
+        $("trainingGrid").innerHTML=training.map(item=>`<article class="training-card"><div class="train-icon">${item.icon}</div><h3>${item.title}</h3><p>${item.desc}</p><div class="train-footer"><span class="energy-cost">${item.energy?`에너지 <b>-${item.energy}</b>`:"컨디션 회복"}</span><button class="small-btn" data-training="${item.id}" ${state.trainingLeft<=0||state.energy<item.energy?"disabled":""}>훈련하기</button></div></article>`).join("");
+        $("seasonStats").innerHTML=[
+          ["출전 경기",state.played+"경기"],["승리",state.wins+"승"],["득점",state.goals+"골"],["도움",state.assists+"도움"],["승률",`${state.played?Math.round(state.wins/state.played*100):0}%`]
+        ].map(([a,b])=>`<div class="mini-stat"><span>${a}</span><b>${b}</b></div>`).join("");
+        const historyHtml=state.history.length?state.history.slice(0,5).map(item=>`<div class="history-row"><span class="history-week">${item.week}주차</span><div><strong>${item.opponent}</strong><small>${item.score} · ${item.note}</small></div><span class="history-rating">${item.rating} 평점</span></div>`).join(""):'<div class="empty-history">아직 기록된 경기가 없습니다. 첫 경기에 출전해 보세요.</div>';
+        $("historyList").innerHTML=historyHtml; $("careerHistory").innerHTML=historyHtml;
+        const details=[["주 포지션",`${state.position} · ${positionName[state.position]}`],["소속 구단",state.club],["나이",`${state.age}세`],["선수 레벨",`LEVEL ${state.level}`],["커리어 출전",`${state.played}경기`],["총 경험치",`${state.level*100+state.xp} XP`],["총 득점",`${state.goals}골`],["총 도움",`${state.assists}도움`]];
+        $("detailsGrid").innerHTML=details.map(([label,value])=>`<div class="detail"><span>${label}</span><b>${value}</b></div>`).join("");
+        $("profileRole").textContent=`${state.position} · ${state.club}`;
+        persist();
+      };
+      const goTo = page => {
+        document.querySelectorAll(".content").forEach(el=>el.classList.toggle("active",el.id===page+"Page"));
+        document.querySelectorAll(".nav-item").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+        $("pageTitle").textContent={home:"커리어 홈",training:"훈련 센터",match:"경기 일정",player:"선수 정보"}[page]||"커리어 홈";
+        window.scrollTo({top:0,behavior:"smooth"});
+      };
+      const doTraining = id => {
+        const item=training.find(x=>x.id===id);
+        if(!item||state.trainingLeft<=0) return;
+        if(item.energy&&state.energy<item.energy){toast("에너지가 부족해요. 회복 훈련을 이용해 보세요.");return;}
+        state.trainingLeft--; state.morale=clamp(state.morale+2,0,100);
+        if(item.stat){
+          const gain=state.energy<40?1:Math.random()<.24?2:1;
+          state.stats[item.stat]=clamp(state.stats[item.stat]+gain,1,99);
+          state.energy=clamp(state.energy-item.energy,0,100); state.form=clamp(state.form+2,0,100);
+          addXp(25+gain*5);
+          state.log.unshift({week:state.week,text:`${item.title} 완료 · ${statLabels[item.stat]} +${gain}`});
+          toast(`${item.title} 완료! ${statLabels[item.stat]} 능력치 +${gain}`);
+        }else{
+          state.energy=clamp(state.energy+27,0,100);state.form=clamp(state.form+7,0,100);state.morale=clamp(state.morale+5,0,100);addXp(12);
+          state.log.unshift({week:state.week,text:"회복 훈련 완료 · 컨디션 회복"});
+          toast("회복 훈련 완료! 에너지와 컨디션이 좋아졌어요.");
+        }
+        render();
+      };
+      const playMatch = () => {
+        if(state.matchPlayedWeek===state.week){toast("이번 주 경기는 이미 완료했어요.");return;}
+        const opponent=nextOpponent();
+        const opponentPower=opponent.rating;
+        const attack=state.stats.shooting*.48+state.stats.pace*.16+state.stats.dribbling*.18+state.stats.physical*.08+state.stats.passing*.1;
+        const condition=(state.energy-60)*.12+(state.form-60)*.09+(state.morale-60)*.05;
+        const performance=attack+condition+(Math.random()*18-9);
+        const playerGoals=performance>opponentPower+14?2:performance>opponentPower-2?1:0;
+        const opponentGoals=Math.max(0,Math.floor((opponentPower-performance+Math.random()*18+7)/17));
+        const result=playerGoals>opponentGoals?"승리":playerGoals===opponentGoals?"무승부":"패배";
+        const rating=clamp((6.1+performance/60+playerGoals*.38+Math.random()*.7).toFixed(1),5,10);
+        const didAssist=state.position!=="ST"&&Math.random()<.38 || Math.random()<.19;
+        const assist=didAssist?1:0, bonus=result==="승리"?220000:result==="무승부"?110000:60000;
+        state.played++;if(result==="승리")state.wins++;state.goals+=playerGoals;state.assists+=assist;
+        state.money+=bonus+playerGoals*45000+assist*25000;state.energy=clamp(state.energy+42,45,100);
+        state.form=clamp(state.form+(result==="승리"?9:result==="무승부"?2:-7),15,100);
+        state.morale=clamp(state.morale+(result==="승리"?8:result==="무승부"?2:-6),15,100);
+        addXp(40+(playerGoals*18)+(result==="승리"?18:0));
+        const note=[playerGoals?`${playerGoals}골`:"무득점",assist?`${assist}도움`:"도움 없음"].join(" · ");
+        state.history.unshift({week:state.week,opponent:opponent.name,score:`${playerGoals} - ${opponentGoals}`,note,rating});
+        state.log.unshift({week:state.week,text:`${opponent.name}전 ${result} · 평점 ${rating}`});
+        $("matchResult").innerHTML=`<h3>${result}　${playerGoals} - ${opponentGoals}</h3><p>${note} · 평점 ${rating}<br>경기 수당 ${formatMoney(bonus)}와 경험치를 획득했습니다.</p>`;
+        $("matchResult").classList.add("show");$("playMatch").textContent="경기 완료 ✓";
+        state.matchPlayedWeek=state.week;
+        state.week++;state.trainingLeft=3;state.age=state.baseAge+Math.floor((state.week-1)/52);state.energy=clamp(state.energy+18,0,100);
+        render();toast(`${result}! 다음 주차 일정이 시작됐어요.`);
+      };
+      const fillPlayerOptions = preferredId => {
+        const league=roster.find(item=>item.league===$("leagueInput").value);
+        const club=league.clubs.find(item=>item.name===$("clubInput").value);
+        $("playerInput").innerHTML=club.players.map(player=>`<option value="${player.id}">${player.name} · ${player.position} · ${player.age}세</option>`).join("");
+        $("playerInput").value=preferredId&&club.players.some(player=>player.id===preferredId)?preferredId:club.players[0].id;
+      };
+      const fillClubOptions = (preferredClub,preferredPlayer) => {
+        const league=roster.find(item=>item.league===$("leagueInput").value);
+        $("clubInput").innerHTML=league.clubs.map(club=>`<option value="${club.name}">${club.name}</option>`).join("");
+        $("clubInput").value=preferredClub&&league.clubs.some(club=>club.name===preferredClub)?preferredClub:league.clubs[0].name;
+        fillPlayerOptions(preferredPlayer);
+      };
+      const openModal = () => {
+        $("leagueInput").innerHTML=roster.map(league=>`<option value="${league.league}">${league.league}</option>`).join("");
+        $("leagueInput").value=state.league;
+        fillClubOptions(state.club,state.realPlayerId);
+        $("profileModal").classList.add("open");
+      };
+      const closeModal = () => $("profileModal").classList.remove("open");
+
+      document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>goTo(button.dataset.page)));
+      document.querySelectorAll("[data-goto]").forEach(button=>button.addEventListener("click",()=>goTo(button.dataset.goto)));
+      $("trainingGrid").addEventListener("click",event=>{const button=event.target.closest("[data-training]");if(button)doTraining(button.dataset.training);});
+      $("playMatch").addEventListener("click",playMatch);
+      $("editProfile").addEventListener("click",openModal);
+      $("leagueInput").addEventListener("change",()=>fillClubOptions());
+      $("clubInput").addEventListener("change",()=>fillPlayerOptions());
+      $("profileForm").addEventListener("submit",event=>{
+        event.preventDefault();
+        const selected=allPlayers.find(player=>player.id===$("playerInput").value);
+        if(!selected)return;
+        if(selected.id===state.realPlayerId){closeModal();toast("현재 선택된 선수입니다.");return;}
+        const hasProgress=state.week>1||state.played>0||state.level>1||state.xp>0||state.trainingLeft<3||state.money!==1200000;
+        if(hasProgress&&!confirm("다른 선수를 선택하면 현재 선수의 훈련과 경기 기록이 초기화됩니다. 계속할까요?"))return;
+        state=freshState(selected);
+        $("matchResult").classList.remove("show");
+        closeModal();render();toast(`${selected.name} 선수로 새 커리어를 시작합니다.`);
+      });
+      $("cancelModal").addEventListener("click",closeModal);
+      $("profileModal").addEventListener("click",event=>{if(event.target===$("profileModal"))closeModal();});
+      $("challengeButton").addEventListener("click",()=>{const done=3-state.trainingLeft;if(done>=3)toast("주간 훈련 챌린지 완료! 다음 주에도 도전해 보세요.");else toast(`이번 주 훈련 ${done}/3회 완료 · ${3-done}회 더 훈련해 보세요.`);});
+      $("settingsButton").addEventListener("click",()=>{if(confirm("선수 커리어를 처음부터 다시 시작할까요? 현재 기록은 모두 삭제됩니다.")){state=freshState(allPlayers.find(player=>player.id===state.realPlayerId)||defaultPlayer);$("matchResult").classList.remove("show");render();goTo("home");toast("새로운 커리어를 시작합니다!");}});
+      document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal();});
+      render();
+    })();
+  </script>
+</body>
+</html>
